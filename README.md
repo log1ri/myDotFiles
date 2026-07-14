@@ -40,6 +40,22 @@ git status          # เห็นว่าแก้อะไรไป
 git add -A && git commit -m "kitty: ..."
 ```
 
+## เปลี่ยน theme ของ kitty
+
+theme ทั้งหมดเก็บใน `kitty/themes/` ตัวที่ใช้อยู่คือ `themes/current-theme.conf`
+ซึ่ง `kitty.conf` include ไว้ เปลี่ยน theme = ทับไฟล์นั้น
+
+```bash
+cp kitty/themes/Duckbones.conf kitty/themes/current-theme.conf
+# แล้วกด ctrl+shift+F5 ใน kitty เพื่อ reload
+```
+
+ไม่ชอบก็ `git checkout -- kitty/` กลับ theme เดิม
+
+**อย่าใช้ `kitten themes`** — มันจะเขียน `current-theme.conf` ลง `kitty/` (นอก `themes/`)
+แล้วแก้บรรทัด `include` ทิ้ง ทำให้ layout นี้พัง ถ้าอยากได้ theme ใหม่ให้โหลด `.conf`
+มาวางใน `themes/` เอง
+
 ## เพิ่ม config ตัวใหม่
 
 สมมติจะเพิ่ม `btop`:
