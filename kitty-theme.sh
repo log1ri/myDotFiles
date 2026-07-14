@@ -39,7 +39,7 @@ file="$THEMES_DIR/$name.conf"
 # ยังไม่มีในเครื่อง -> ดึงจากคลังของ kitty มาเก็บไว้
 if [[ ! -f $file ]]; then
   echo "ยังไม่มี '$name' ในเครื่อง — ดึงจากคลังของ kitty..."
-  tmp="$(mktemp)"
+  tmp="$(mktemp "${TMPDIR:-/tmp}/kitty-theme.XXXXXX")"   # BSD mktemp ต้องมี template
   if kitten themes --dump-theme "$name" > "$tmp" 2>/dev/null && [[ -s $tmp ]]; then
     mv "$tmp" "$file"
     echo "เก็บไว้ที่ themes/$name.conf แล้ว"

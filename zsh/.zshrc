@@ -31,8 +31,11 @@ zinit light zsh-users/zsh-syntax-highlighting
 zinit light zsh-users/zsh-completions
 zinit light Aloxaf/fzf-tab
 
-zinit ice as"program" from"github-rel" bpick"*x86_64-unknown-linux-musl.tar.gz"
-zinit light eza-community/eza
+# eza: GitHub release มีแต่ binary Linux/Windows — บน macOS ต้อง `brew install eza`
+if [[ $OSTYPE == linux* ]]; then
+  zinit ice as"program" from"github-rel" bpick"*x86_64-unknown-linux-musl.tar.gz"
+  zinit light eza-community/eza
+fi
 
 # OMZ Snippets
 zinit snippet OMZL::git.zsh
@@ -69,7 +72,7 @@ zstyle ':fzf-tab:complete:cd:*' fzf-preview 'ls --color $realpath'
 zstyle ':fzf-tab:complete:__zoxide_z:*' fzf-preview 'ls --color $realpath'
 
 # Aliases
-alias ls='eza --icons=always'
+command -v eza > /dev/null && alias ls='eza --icons=always'
 alias ll='ls -la --color'
 alias la='ls -A --color'
 alias c='clear'
