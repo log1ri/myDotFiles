@@ -100,3 +100,6 @@ export PATH=$HOME/.local/bin:$PATH
 
 # bun completions
 [ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"
+
+# ของเฉพาะเครื่องนี้ (PATH ของ brew, env ที่ทำงาน, API key) — ไม่อยู่ใน git ไม่ sync ข้ามเครื่อง
+[ -f "$HOME/.zshrc.local" ] && source "$HOME/.zshrc.local"

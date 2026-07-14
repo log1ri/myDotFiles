@@ -36,6 +36,17 @@ root ของ config dir (นอก `themes/`) แล้วแก้บรร�
 `kitty.conf` **ไม่มี** `BEGIN/END_KITTY_THEME` marker แล้ว — ตั้งใจถอดออก เพราะไม่มีเครื่องมือไหน
 เป็นเจ้าของโซนนั้น อย่าเติมกลับ
 
+## ของเฉพาะเครื่อง (multi-machine)
+
+ไฟล์ที่ track ต้องเป็นของที่**เหมือนกันทุกเครื่อง** เท่านั้น ค่าที่ต่างกันต่อเครื่องห้ามเขียนลง
+ไฟล์ที่ track เด็ดขาด (จะ conflict ทุกครั้งที่ pull) — ให้ใช้ช่องเสียบที่มีอยู่แล้ว:
+
+- **kitty**: `kitty/local/*.conf` — `kitty.conf` มี `globinclude local/*.conf` ท้ายไฟล์
+  (ไม่มีโฟลเดอร์ก็ไม่ error) `local/` อยู่ใน `.gitignore`
+- **zsh**: `~/.zshrc.local` — `.zshrc` source ให้ท้ายไฟล์ถ้ามี อยู่นอก repo
+
+starship กับ fastfetch ไม่มีกลไก include — ถ้าต้องแยกต่อเครื่องจริงๆ ต้องหาทางใหม่
+
 ## ข้อจำกัดที่ต้องรักษา
 
 - **ห้าม hardcode `/home/<user>`** — ใช้ `$HOME` เสมอ (`.zshrc` เคยมี bug นี้)

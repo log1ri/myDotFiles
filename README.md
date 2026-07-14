@@ -50,3 +50,21 @@ git checkout -- kitty/            # ไม่ชอบ ก็ย้อนกล�
 
 ⚠️ **อย่ากด Enter ใน `kitten themes`** — มันจะรื้อ layout `themes/` ทิ้ง ใช้ `./kitty-theme.sh` แทน
 (รายละเอียดใน [docs/linux.md](docs/linux.md#4-เปลี่ยน-theme-ของ-kitty))
+
+## หลายเครื่อง (config ต่างกัน)
+
+ไฟล์ที่ git ตาม = **ของที่เหมือนกันทุกเครื่อง** ส่วนของที่ต่างกัน (เช่น `font_size` ที่จอ Mac
+ต้องการใหญ่กว่า) ให้อยู่ในไฟล์ที่ **git ไม่ตาม** — ไฟล์หลักจะได้ไม่ถูกแก้ไปมา **ไม่มีวัน conflict**
+
+**kitty** — สร้าง `kitty/local/<อะไรก็ได้>.conf` เขียนเฉพาะค่าที่ต้องการทับ:
+
+```conf
+font_size 14.0
+```
+
+`kitty.conf` มี `globinclude local/*.conf` ท้ายไฟล์อยู่แล้ว เครื่องที่ไม่มีโฟลเดอร์นี้ก็ไม่ error
+
+**zsh** — สร้าง `~/.zshrc.local` (อยู่นอก repo) ใส่ของเฉพาะเครื่อง เช่น PATH ของ brew,
+env ที่ทำงาน, API key ที่ไม่ควรขึ้น GitHub
+
+**วินัย:** ก่อนลุกจากเครื่อง `git push` พอไปถึงอีกเครื่อง `git pull --rebase` ก่อนเริ่มแก้

@@ -4,3 +4,8 @@ kitty/doc.conf
 
 # ไฟล์สำรองที่เกิดตอนแก้ config
 *.bak
+
+# config เฉพาะเครื่อง — ไม่ sync ข้ามเครื่อง จึงไม่มีวัน conflict
+# kitty.conf โหลดด้วย `globinclude local/*.conf` (ไม่มีก็ไม่ error)
+# ฝั่ง zsh ใช้ ~/.zshrc.local ซึ่งอยู่นอก repo อยู่แล้ว
+kitty/local/
