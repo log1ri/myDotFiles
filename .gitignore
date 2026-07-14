@@ -1,0 +1,6 @@
+# kitty dump เอกสาร config ทั้งหมด (110K) — gen ใหม่ได้ด้วย `kitty +runpy 'from kitty.config import *'`
+# ไม่ใช่ config ที่เราแก้เอง เลยไม่ต้องเก็บใน git (ไฟล์ยังอยู่บนดิสก์ตามปกติ)
+kitty/doc.conf
+
+# ไฟล์สำรองที่เกิดตอนแก้ config
+*.bak
