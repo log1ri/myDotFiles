@@ -6,12 +6,15 @@
 ชี้กลับมา ผลคือแก้ config ที่ไหนก็คือไฟล์เดียวกัน `git status` เห็นทันที ไม่ต้องคอย sync
 ไม่มีไฟล์สองชุดให้ตกหล่น
 
-## ติดตั้ง
+## เอกสาร
 
-| ระบบ | คู่มือ |
+| | |
 |---|---|
-| Linux (Fedora) | [docs/linux.md](docs/linux.md) |
-| macOS | [docs/macos.md](docs/macos.md) |
+| [docs/linux.md](docs/linux.md) | ติดตั้ง + ใช้งานบน Linux (Fedora) |
+| [docs/macos.md](docs/macos.md) | ติดตั้ง + ใช้งานบน macOS |
+| [docs/paths.md](docs/paths.md) | config แต่ละตัวไปอยู่ path ไหนบนแต่ละ OS |
+
+## ติดตั้ง
 
 ย่อ: ลงโปรแกรมที่ต้องใช้ก่อน (`install.sh` สร้างแค่ symlink ไม่ได้ลงโปรแกรมให้) แล้ว
 
@@ -26,15 +29,21 @@ cd ~/exe/cliAi/dotFile
 
 ## link อะไรไปไหน
 
-| ในเครื่อง | ชี้มาที่ |
+| โปรแกรมมองหาที่ | ไฟล์จริงอยู่ที่ |
 |---|---|
-| `~/.config/kitty` | `kitty/` |
-| `~/.config/fastfetch` | `fastfetch/` |
-| `~/.config/starship.toml` | `starship/starship.toml` |
-| `~/.zshrc` | `zsh/.zshrc` |
+| `~/.config/kitty` | `dotFile/kitty/` |
+| `~/.config/fastfetch` | `dotFile/fastfetch/` |
+| `~/.config/starship.toml` | `dotFile/starship/starship.toml` |
+| `~/.zshrc` | `dotFile/zsh/.zshrc` |
 
 kitty กับ fastfetch link ทั้งโฟลเดอร์ เพราะ config ข้างในอ้างไฟล์ข้างเคียงกันเอง
 (`include ./themes/current-theme.conf`, `"source": "~/.config/fastfetch/shore.txt"`)
+
+ดู real path จริงในเครื่อง + เช็คว่า symlink ยังไม่หลุด:
+
+```bash
+./status.sh
+```
 
 ## ใช้งาน
 

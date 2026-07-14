@@ -59,6 +59,11 @@ brew install --cask font-noto-sans-thai
 **`hide_window_decorations yes`** ใช้ได้บน macOS แต่หน้าตาจะต่างจาก Linux (ไม่มีปุ่มวงกลม 3 สี)
 ถ้าไม่ชอบเปลี่ยนเป็น `hide_window_decorations titlebar-only`
 
+## config ไปอยู่ที่ไหน
+
+ดู [docs/paths.md](paths.md) — บอกครบว่าแต่ละตัวโปรแกรมมองหาที่ path ไหน
+และไฟล์จริงอยู่ที่ไหนใน repo
+
 ## แก้ปัญหา
 
 **`ls` ไม่มีไอคอน** — ยังไม่ได้ `brew install eza` (ดูหัวข้อ 1)
@@ -72,10 +77,10 @@ Full Disk Access ให้ Terminal ใน System Settings → Privacy & Securit
 **เปลี่ยน config แล้วไม่มีผล** — เช็คว่า symlink ยังอยู่:
 
 ```bash
-ls -la ~/.config/kitty ~/.config/fastfetch ~/.config/starship.toml ~/.zshrc
+./status.sh
 ```
 
-ต้องเห็นลูกศรชี้มาที่ `dotFile/` ถ้าไม่เห็น รัน `./install.sh` ใหม่
+มันจะบอกว่า symlink ตัวไหนหลุด ถ้าเจอปัญหาให้รัน `./install.sh` ซ่อม (ของเดิมจะถูก backup ไม่ลบ)
 
 **kitty ยังอ่าน config เก่า** — เช็คว่าไม่มี `~/Library/Preferences/kitty/` ค้างอยู่
 (ปกติ `~/.config/kitty` ชนะ แต่ถ้าตั้ง `KITTY_CONFIG_DIRECTORY` ไว้ ตัวนั้นชนะทุกอย่าง)

@@ -105,6 +105,11 @@ rm ~/.config/kitty
 mv ~/exe/cliAi/dotFile/kitty ~/.config/kitty
 ```
 
+## config ไปอยู่ที่ไหน
+
+ดู [docs/paths.md](paths.md) — บอกครบว่าแต่ละตัวโปรแกรมมองหาที่ path ไหน
+และไฟล์จริงอยู่ที่ไหนใน repo
+
 ## แก้ปัญหา
 
 **ไอคอนเป็นสี่เหลี่ยม** — ฟอนต์ Nerd Font ยังไม่ได้ลง หรือ kitty ยังไม่ได้ reload (`ctrl+shift+F5`)
@@ -115,7 +120,7 @@ mv ~/exe/cliAi/dotFile/kitty ~/.config/kitty
 **เปลี่ยน config แล้วไม่มีผล** — เช็คว่า symlink ยังอยู่:
 
 ```bash
-ls -la ~/.config/kitty ~/.config/fastfetch ~/.config/starship.toml ~/.zshrc
+./status.sh
 ```
 
-ต้องเห็นลูกศรชี้มาที่ `dotFile/` ถ้าไม่เห็นแปลว่ามีอะไรมาเขียนทับ — รัน `./install.sh` ใหม่
+มันจะบอกว่า symlink ตัวไหนหลุด ถ้าเจอปัญหาให้รัน `./install.sh` ซ่อม (ของเดิมจะถูก backup ไม่ลบ)
