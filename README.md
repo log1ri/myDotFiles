@@ -43,18 +43,26 @@ git add -A && git commit -m "kitty: ..."
 ## เปลี่ยน theme ของ kitty
 
 theme ทั้งหมดเก็บใน `kitty/themes/` ตัวที่ใช้อยู่คือ `themes/current-theme.conf`
-ซึ่ง `kitty.conf` include ไว้ เปลี่ยน theme = ทับไฟล์นั้น
+ซึ่ง `kitty.conf` include ไว้ ใช้ `./kitty-theme.sh` จัดการ:
 
 ```bash
-cp kitty/themes/Duckbones.conf kitty/themes/current-theme.conf
-# แล้วกด ctrl+shift+F5 ใน kitty เพื่อ reload
+./kitty-theme.sh                  # ดูว่ามี theme อะไรบ้าง (* = ใช้อยู่)
+./kitty-theme.sh Duckbones        # เปลี่ยนไปใช้
+./kitty-theme.sh "Tokyo Night"    # ยังไม่มีในเครื่อง -> ดึงจากคลัง kitty มาเก็บให้เอง
 ```
 
-ไม่ชอบก็ `git checkout -- kitty/` กลับ theme เดิม
+สคริปต์จะ reload kitty ให้ถ้ารันจากในหน้าต่าง kitty (ไม่งั้นกด `ctrl+shift+F5` เอง)
 
-**อย่าใช้ `kitten themes`** — มันจะเขียน `current-theme.conf` ลง `kitty/` (นอก `themes/`)
-แล้วแก้บรรทัด `include` ทิ้ง ทำให้ layout นี้พัง ถ้าอยากได้ theme ใหม่ให้โหลด `.conf`
-มาวางใน `themes/` เอง
+```bash
+git add -A && git commit -m "kitty: Tokyo Night"   # ชอบ ก็เก็บ
+git checkout -- kitty/                             # ไม่ชอบ ก็กลับของเดิม
+```
+
+อยากดูตัวอย่างสีก่อนเลือก รัน `kitten themes` เพื่อ**ดูอย่างเดียว แล้วกด `Esc` ออก**
+
+⚠️ **อย่ากด Enter เลือกใน `kitten themes`** — มันจะเขียน `current-theme.conf` ลง `kitty/`
+(นอก `themes/`) แล้วแก้บรรทัด `include` ทิ้ง ทำให้ layout นี้พัง จำแค่ชื่อ theme
+แล้วเอามาใส่ `./kitty-theme.sh` แทน
 
 ## เพิ่ม config ตัวใหม่
 
