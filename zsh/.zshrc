@@ -96,4 +96,4 @@ export NVM_DIR="$HOME/.nvm"
 export PATH=$HOME/.local/bin:$PATH
 
 # bun completions
-[ -s "/home/maestro/.bun/_bun" ] && source "/home/maestro/.bun/_bun"
+[ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"

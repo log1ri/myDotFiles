@@ -13,14 +13,11 @@ THEMES_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/kitty/themes"
 CURRENT="$THEMES_DIR/current-theme.conf"
 
 list_themes() {
-  local active=""
-  [[ -f $CURRENT ]] && active="$(md5sum < "$CURRENT")"
-
   echo "theme ที่มีใน $THEMES_DIR:"
   for f in "$THEMES_DIR"/*.conf; do
     local name="$(basename "$f" .conf)"
     [[ $name == current-theme ]] && continue
-    if [[ -n $active && "$(md5sum < "$f")" == "$active" ]]; then
+    if [[ -f $CURRENT ]] && cmp -s "$f" "$CURRENT"; then
       echo "  * $name   (ใช้อยู่)"
     else
       echo "    $name"
