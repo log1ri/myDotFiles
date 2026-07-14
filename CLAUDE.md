@@ -69,5 +69,5 @@ kitty +runpy 'from kitty.config import load_config; c=load_config("'"$HOME"'/.co
 - kitty หา config ตามลำดับ `$XDG_CONFIG_HOME/kitty/` → `~/.config/kitty/` → (macOS)
   `~/Library/Preferences/kitty/` → เจออันแรกใช้อันนั้น ดังนั้น symlink ที่ `~/.config/kitty`
   ชนะบน macOS ด้วย
-- `.zshrc` มี `cursor_blink_1` ... ไม่ใช่ — typo อยู่ใน `kitty.conf`: `cursor_blink_1 interval`
-  kitty ignore ทิ้ง (น่าจะตั้งใจเขียน `cursor_blink_interval`) ยังไม่ได้แก้
+- `kitty.conf` มี typo ค้างอยู่: `cursor_blink_1 interval` — kitty ไม่รู้จัก key นี้แล้ว ignore ทิ้ง
+  (น่าจะตั้งใจเขียน `cursor_blink_interval`) ยังไม่ได้แก้ รอเจ้าของตัดสินใจ
